@@ -1,0 +1,34 @@
+=== Mochila 0-1 por Programacion Dinamica ===
+
+Capacidad W = 500
+Cantidad de items = 50
+
+--- Solucion optima (PD Mochila 0-1) ---
+Valor optimo total: 707 centavos
+Numero de solicitudes seleccionadas: 2
+CustomerIDs seleccionados:
+  4312-KFRXN
+  9286-BHDQG
+
+=== Contraejemplo: fallo del enfoque codicioso ===
+Capacidad reducida W' = 1288
+Items del contraejemplo:
+     customerID    peso   valor  ratio v/w
+     5248-YGIJN     637     903      1.4176
+     6234-RAAPL     725     999      1.3779
+     5954-BDFSG     785    1075      1.3694
+
+                  Enfoque     Solicitudes seleccionadas    Valor total  Optimo?
+    Codicioso (ratio v/w)                   5248-YGIJN             903        No
+         PD (Mochila 0-1)                   5954-BDFSG            1075       Si
+
+=== Analisis de complejidad ===
+La mochila 0-1 por tabulacion tiene complejidad Theta(n * W)
+en tiempo (llenar la tabla dp de (n+1) x (W+1))
+y Theta(n * W) en espacio (almacenar la tabla completa).
+n = 50, W = 500 => operaciones ~= 25000
+
+Pseudopolinomialidad: el algoritmo es polinomial en n y W,
+pero W puede ser exponencial en el numero de bits que lo representan.
+Por eso se dice pseudopolinomial: es polinomial en el valor numerico
+de W, pero no en el tamano del input (log2(W) bits).
